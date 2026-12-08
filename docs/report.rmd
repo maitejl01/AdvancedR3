@@ -12,11 +12,12 @@ output: html_document
 
 library("targets")
 targets::tar_config_set(store = here::here("_targets")) #tells the document that the data store is there
+
+cv_risk <- targets::tar_read(cv_risk)
 ```
 
 Can write normal text here.
 
 ```{r}
 
-cv_risk <- targets::tar_read(cv_risk)
 ```
