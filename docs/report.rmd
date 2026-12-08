@@ -1,0 +1,22 @@
+---
+title: "Draft Quarto document"
+author: "Your Name"
+output: html_document
+---
+
+## Header 1
+
+```{r}
+#| label: setup
+#| include: false
+
+library("targets")
+targets::tar_config_set(store = here::here("_targets")) #tells the document that the data store is there
+```
+
+Can write normal text here.
+
+```{r}
+
+cv_risk <- targets::tar_read(cv_risk)
+```
