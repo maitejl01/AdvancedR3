@@ -35,6 +35,25 @@ cv_risk |>
 Now i will put the code above into a function
 
 ```{r}
+# create_table_descriptive_stats <- function(data) {
+#  data |>
+#    dplyr::select(where(is.numeric)) |>
+#    tidyr::pivot_longer(everything()) |>
+#    dplyr::group_by(name) |>
+#    dplyr::summarise(across(value, list(mean = mean, sd = sd)))
+# }
+
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
+
+
+## Plot of counts
+
+```{r}
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(x = value, fill = value)) +
+  geom_bar() +
+  facet_wrap(vars(name))
 ```
