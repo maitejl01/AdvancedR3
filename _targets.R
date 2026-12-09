@@ -6,7 +6,6 @@
 # Load packages required to define the pipeline:
 library(targets)
 library(tarchetypes)
-library(ggplot2)
 
 
 
