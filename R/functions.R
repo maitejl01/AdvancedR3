@@ -26,3 +26,33 @@ create_plot_counts <- function(data) {
     ggplot2::geom_bar() +
     ggplot2::facet_wrap(ggplot2::vars(name))
 }
+
+
+#' Fits data to a Logistic regression model
+#'
+#' @param data
+#' @param model
+#'
+#' @returns a table
+
+fit_model <- function(data,model) {
+
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      across(where(is.numeric), \(x) as.vector(scale(x)))
+    )
+
+  fitted_model <- stats::glm(
+    formula = model,
+    data = transformed_data,
+    family = stats::binomial(link = logit))
+
+  fitted_model |>
+    broom::tidy(exponentiate = T) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200),
+      .before = everything())
+}
