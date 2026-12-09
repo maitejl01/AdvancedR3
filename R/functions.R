@@ -11,3 +11,18 @@ create_table_descriptive_stats <- function(data) {
     dplyr::group_by(name) |>
     dplyr::summarise(across(value, list(mean = mean, sd = sd)))
 }
+
+#' Create a plot with TRUE and FALSE counts for each variable
+#'
+#' @param data
+#'
+#' @returns a bar plot
+
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(where(is.logical)) |>
+    tidyr::pivot_longer(everything()) |>
+    ggplot2::ggplot(aes(x = value, fill = value)) +
+    geom_bar() +
+    facet_wrap(vars(name))
+}

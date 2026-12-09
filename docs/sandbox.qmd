@@ -56,4 +56,21 @@ cv_risk |>
   ggplot(aes(x = value, fill = value)) +
   geom_bar() +
   facet_wrap(vars(name))
+
+#' Create_plot_counts
+#'
+#' @param data 
+#'
+#' @returns a bar plot with TRUE and FALSE counts for each variable
+# 
+# create_plot_counts <- function(data) {
+#   data |>
+#     dplyr::select(where(is.logical)) |>
+#     tidyr::pivot_longer(everything()) |>
+#     ggplot2::ggplot(aes(x = value, fill = value)) +
+#     geom_bar() +
+#     facet_wrap(vars(name))
+# }
+
+create_plot_counts(targets::tar_read(cv_risk))
 ```
