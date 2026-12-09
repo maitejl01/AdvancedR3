@@ -59,10 +59,10 @@ cv_risk |>
 
 #' Create_plot_counts
 #'
-#' @param data 
+#' @param data
 #'
 #' @returns a bar plot with TRUE and FALSE counts for each variable
-# 
+#
 # create_plot_counts <- function(data) {
 #   data |>
 #     dplyr::select(where(is.logical)) |>
@@ -80,7 +80,42 @@ cv_risk |>
   select(where(is.logical)) |>
   pivot_longer(everything()) |>
   ggplot(aes(x = value, fill = value)) +
-  geom_bar() + theme_light() +
-  facet_wrap(vars(name)) 
+  geom_bar() +
+  theme_light() +
+  facet_wrap(vars(name))
 ```
 
+# Session 20
+
+## Building up one model
+
+```{r}
+model <- outcome_death ~ score2_10y
+# str(model)
+# all.vars(model)
+
+data <- cv_risk
+
+subsetted_data <- data |>
+  select(all.vars(model))
+
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x)))
+  )
+```
+
+```{r}
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
+
+fitted_model |>
+  broom::tidy(exponentiate = T) |>
+  mutate(
+    model = deparse(model, width.cutoff = 200),
+    .before = everything()
+  )
+```
