@@ -16,15 +16,25 @@ library(targets)
 tar_config_set(store = here::here("_targets"))
 
 cv_risk <- tar_read(cv_risk)
+
+source(here::here("R/functions.R"))
 ```
 
 ## Making a table
 
 ```{r}
-cv_risk |> 
-  select(where(is.numeric)) |>  
-  pivot_longer(everything()) |> 
-  group_by(name) |> 
-  summarise(across(value,list(mean = mean, sd = sd)))
-  
+cv_risk |>
+  select(where(is.numeric)) |>
+  pivot_longer(everything()) |>
+  group_by(name) |>
+  summarise(across(value, list(mean = mean, sd = sd)))
+```
+
+# creating a function
+
+Now i will put the code above into a function
+
+```{r}
+create_table_descriptive_stats(targets::tar_read(cv_risk))
+```
 ```

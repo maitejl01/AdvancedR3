@@ -52,7 +52,7 @@ tar_source()
 # Replace the target list below with your own:
 list(
   tar_target(
-    name = data_file ,
+    name = data_file,
     command = "data/cv-risk.csv",
     format = "file"
   ),
@@ -63,5 +63,9 @@ list(
   tar_render(
     name = report,
     path = "docs/report.rmd"
+  ),
+  tar_target(
+    name = table_descriptive_stats,
+    command = create_table_descriptive_stats(cv_risk)
   )
 )
