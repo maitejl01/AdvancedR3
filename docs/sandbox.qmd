@@ -157,3 +157,44 @@ data <- tar_read(cv_risk)
 model <- model <- outcome_death ~ score2_10y
 fit_model(data, model)
 ```
+
+
+```{r}
+data <- tar_read(cv_risk)
+
+#map wants a list import
+
+
+#' Fit all models to a given data frame
+#'
+#' @param The data frame to fit the models to 
+#'
+#' @returns A data frame with results from all models
+
+
+fit_all_models <- function(data) {
+ list(
+  outcome_death ~ score2_10y,
+  outcome_death ~ ascvd_pce_10y) |> 
+  purrr::map(\(model) fit_model(data,model)) |> 
+  purrr::list_rbind()
+}
+
+fit_all_models(data)
+
+
+
+# A better way i thought of
+# models <- list(
+#   outcome_death ~ score2_10y,
+#   outcome_death ~ ascvd_pce_10y)
+# 
+# fit_all_models <- function(data,models) {
+#  models |> 
+#   purrr::map(\(model) fit_model(data,model)) |> 
+#   purrr::list_rbind()
+# }
+# 
+# fit_all_models(data,models)
+```
+

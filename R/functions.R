@@ -22,7 +22,7 @@ create_plot_counts <- function(data) {
   data |>
     dplyr::select(where(is.logical)) |>
     tidyr::pivot_longer(everything()) |>
-    ggplot2::ggplot(ggplot2::aes(x = value,fill=value)) +
+    ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
     ggplot2::geom_bar() +
     ggplot2::facet_wrap(ggplot2::vars(name))
 }
@@ -35,8 +35,7 @@ create_plot_counts <- function(data) {
 #'
 #' @returns a table
 
-fit_model <- function(data,model) {
-
+fit_model <- function(data, model) {
   subsetted_data <- data |>
     dplyr::select(all.vars(model))
 
@@ -48,11 +47,29 @@ fit_model <- function(data,model) {
   fitted_model <- stats::glm(
     formula = model,
     data = transformed_data,
-    family = stats::binomial(link = logit))
+    family = stats::binomial(link = logit)
+  )
 
   fitted_model |>
     broom::tidy(exponentiate = T) |>
     dplyr::mutate(
       model = deparse(model, width.cutoff = 200),
-      .before = everything())
+      .before = everything()
+    )
+}
+
+#' Fit all models to a given data frame
+#'
+#' @param The data frame to fit the models to
+#'
+#' @returns A data frame with results from all models
+
+
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(\(model) fit_model(data, model)) |>
+    purrr::list_rbind()
 }
