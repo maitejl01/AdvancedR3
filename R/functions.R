@@ -23,6 +23,6 @@ create_plot_counts <- function(data) {
     dplyr::select(where(is.logical)) |>
     tidyr::pivot_longer(everything()) |>
     ggplot2::ggplot(aes(x = value, fill = value)) +
-    geom_bar() +
-    facet_wrap(vars(name))
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(vars(name))
 }
