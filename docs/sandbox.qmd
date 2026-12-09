@@ -74,3 +74,13 @@ cv_risk |>
 
 create_plot_counts(targets::tar_read(cv_risk))
 ```
+
+```{r}
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(x = value, fill = value)) +
+  geom_bar() + theme_light() +
+  facet_wrap(vars(name)) 
+```
+
