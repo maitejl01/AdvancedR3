@@ -82,5 +82,13 @@ fit_all_models <- function(data) {
       outcome = stringr::word(model, 1),
       predictor = stringr::word(model, 3),
       .before = tidyselect::everything()
+    )  |>
+    dplyr::mutate(
+      dplyr::across(
+        where(is.numeric), \(x) as.vector(round(x, 2))
+      ),
+      estimate_se = paste(estimate," (", std.error,")",sep=""),
+      .after = model
     )
 }
+
